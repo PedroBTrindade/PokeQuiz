@@ -1,0 +1,114 @@
+/* ====== FONTES ====== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600&display=swap');
+
+:root {
+  --bg-dark: #0f172a;
+  --bg-gradient: linear-gradient(135deg, #1e3a8a, #2563eb, #0ea5e9);
+  --text-light: #f8fafc;
+  --accent-yellow: #ffcb05;
+  --accent-red: #e3350d;
+  --primary-blue: #1e40af;
+  --secondary-yellow: #fef08a;
+  --btn-hover: #d35d27;
+  --footer-bg: #0a1e3c;
+}
+
+/* ====== BODY ====== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-light);
+  text-align: center;
+}
+
+/* ====== HEADER ====== */
+header {
+  padding: 20px;
+}
+
+.quiz-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--accent-yellow);
+  letter-spacing: 2px;
+}
+
+.sub-title {
+  font-size: 20px;
+  color: var(--text-light);
+  margin-top: 10px;
+}
+
+/* ====== SEÇÃO PRINCIPAL ====== */
+.quiz-container {
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 600px;
+  margin: 40px auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+/* Imagem do Pokémon */
+.quiz-image {
+  width: 200px;
+  border-radius: 5%;
+  margin-bottom: 20px;
+}
+
+/* ====== BOTÃO DE INICIO ====== */
+.btn-start {
+  background: var(--accent-red);
+  color: white;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-start:hover {
+  background: var(--btn-hover);
+  transform: scale(1.05);
+}
+
+/* ====== FOOTER ====== */
+footer {
+  background-color: var(--footer-bg);
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+footer p {
+  font-size: 14px;
+}
+
+/* ====== RESPONSIVO ====== */
+@media (max-width: 600px) {
+  .quiz-title {
+    font-size: 28px;
+  }
+
+  .sub-title {
+    font-size: 16px;
+  }
+
+  .btn-start {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+
+  .quiz-image {
+    width: 150px;
+  }
+}

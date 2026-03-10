@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nível 7</title>
+    <link rel="stylesheet" href="../StyleCss/quiz.css">
+    <script>
+        // Cronômetro
+        let tempo = 0;
+
+        function formatarTempo(segundosTotais) {
+            const horas = Math.floor(segundosTotais / 3600);
+            const minutos = Math.floor((segundosTotais % 3600) / 60);
+            const segundos = segundosTotais % 60;
+
+            return `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+        }
+
+        function cronometro() {
+            tempo++;
+            document.getElementById('display').innerText = formatarTempo(tempo);
+        }
+
+        setInterval(cronometro, 1000);
+
+        // Quiz
+        function quiz7(resposta) {
+            let pontos = parseInt(localStorage.getItem("pontos")) || 0;
+
+            if (resposta === 1) {
+                pontos++;
+                alert(`Você acertou!!! Pontuação atual: ${pontos}`);
+            } else {
+                alert("Resposta errada, pelo menos tentou...");
+            }
+
+            localStorage.setItem("pontos", pontos);
+
+            // Redirecionamento com base na pontuação
+            if (pontos > 7) {
+                window.location.href = "iniciante.html";
+            } else if (pontos === 7) {
+                window.location.href = "mestre.html";
+            } else if (pontos > 4) {
+                window.location.href = "perdeu.html";
+            }
+
+            localStorage.setItem("pontos", 0);
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h2>Sétima Pergunta:</h2>
+    </header>
+
+    <main>
+        <h3>
+            Um Pokémon do tipo Água/Terra (como Swampert) normalmente tem fraqueza 4x a Planta.
+            Se ele estiver sob efeito de Gravity e o oponente usar um golpe Planta, o que acontece?
+        </h3>
+
+        <div class="opcoes">
+            <button onclick="quiz7(1)">O dano continua 4x</button>
+            <button onclick="quiz7(2)">O dano dobra para 8x</button>
+            <button onclick="quiz7(3)">Gravity remove a fraqueza</button>
+            <button onclick="quiz7(4)">O dano passa a ser neutro</button>
+        </div>
+
+        <div id="display">00:00:00</div>
+    </main>
+
+    <footer>
+        <p>Desenvolvido por <strong>Barreto</strong></p>
+    </footer>
+</body>
+</html>

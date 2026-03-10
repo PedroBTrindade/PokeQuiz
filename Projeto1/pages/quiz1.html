@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nível 1</title>
+    <link rel="stylesheet" href="../StyleCss/quiz.css">
+    <script>
+        // Variáveis do cronômetro
+        let tempo = 0;
+
+        function formatarTempo(segundosTotais) {
+            const horas = Math.floor(segundosTotais / 3600);
+            const minutos = Math.floor((segundosTotais % 3600) / 60);
+            const segundos = segundosTotais % 60;
+            return `${String(horas).padStart(2,'0')}:${String(minutos).padStart(2,'0')}:${String(segundos).padStart(2,'0')}`;
+        }
+
+        function cronometro() {
+            tempo++;
+            document.getElementById('display').innerText = formatarTempo(tempo);
+            if(tempo >= 15){
+                alert("Seu tempo acabou")
+                window.location.href = "quiz2.html"
+            }
+        }
+
+       
+
+        // Inicia cronômetro
+        setInterval(cronometro, 1000);
+             
+
+
+        // Função do quiz
+        function quiz(resposta) {
+            // Pega a pontuação atual ou inicia em 0
+            let pontos = parseInt(localStorage.getItem("pontos")) || 0;
+
+            if (resposta === 3) {
+                pontos++;
+                alert(`Você acertou!!! Pontuação atual: ${pontos}`);
+            } else {
+                alert("Resposta errada, vamos ao próximo!");
+            }
+
+
+            // Atualiza o localStorage com a pontuação correta
+            localStorage.setItem("pontos", pontos);
+
+            // Redireciona para a próxima pergunta
+            window.location.href = "quiz2.html";
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h2>Primeira Pergunta:</h2>
+    </header>
+    
+    <main>
+        <h3>Qual condição de status reduz o Ataque físico pela metade?</h3>
+
+        <div class="opcoes">
+            <button onclick="quiz(1)">Paralisia</button>
+            <button onclick="quiz(2)">Sono</button>
+            <button onclick="quiz(3)">Queimadura</button>
+            <button onclick="quiz(4)">Envenenamento</button>
+        </div>
+
+        <div id="display">00:00:00</div>
+    </main>
+
+    <footer>
+        <p>Desenvolvido por <strong>Barreto</strong></p>
+    </footer>
+</body>
+</html>
